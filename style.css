@@ -129,6 +129,12 @@ footer .name { font-family: 'Instrument Serif', serif; font-size: 1.6rem; color:
   nav .links a { margin-left: 1.2rem; }
   .hero { background-attachment: scroll; }
   .products, .split, footer { grid-template-columns: 1fr; gap: 4rem; }
+  /* finger-sized targets: the text alone was 15px tall, which is a miss-prone tap
+     (Apple/Material both ask for ~44px). Only on touch-sized screens so the
+     desktop nav keeps its tight spacing. */
+  nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .switch { min-height: 44px; }
+  footer a { padding: .7rem 0; }
   footer { gap: 2rem; }
   section { padding: 10vh 7vw; }
   .touch .hint, .hint { bottom: 6.5rem; }
