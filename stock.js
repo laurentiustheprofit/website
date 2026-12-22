@@ -17,7 +17,7 @@
 // The ebook, the album and the Substack are never affected by this switch.
 // ---------------------------------------------------------------------------
 
-window.PAPERBACK_IN_STOCK = false;
+window.PAPERBACK_IN_STOCK = true;
 
 // Preview without changing anything: add ?paused or ?instock to the address, e.g.
 //   index.html?paused    shows the paused state
