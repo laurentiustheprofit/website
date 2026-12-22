@@ -4,7 +4,8 @@
 // This is the only file you edit to pause or resume paperback sales.
 //
 //   true  -> the Buy button works as usual.
-//   false -> the button is replaced by a short "paused" note.
+//   false -> the button is greyed out, stops being a link, and reads
+//            "Paperbacks paused". The note under it changes too.
 //
 // HOW TO CHANGE IT (no terminal, no code):
 //   1. Open the repository on github.com in a browser or on your phone.
@@ -16,7 +17,7 @@
 // The ebook, the album and the Substack are never affected by this switch.
 // ---------------------------------------------------------------------------
 
-window.PAPERBACK_IN_STOCK = true;
+window.PAPERBACK_IN_STOCK = false;
 
 // Preview without changing anything: add ?paused or ?instock to the address, e.g.
 //   index.html?paused    shows the paused state
