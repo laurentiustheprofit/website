@@ -21,9 +21,9 @@ In the browser, placeholder text has a dashed amber outline. When you replace a 
 
 The contact email (`laurentius-the-profit@gmail.com`) is filled in on `info.html`, `impressum.html` and `privacy.html`.
 
-The Substack, Bandcamp, Instagram, TikTok and YouTube links are already filled in (footer on every page). The two interviews and the short film are linked from `about.html`. If any of those change, update the footer in all six `.html` files and the buttons in `about.html`.
+The Substack, Bandcamp, Instagram, TikTok and YouTube links are already filled in (footer on every page). The two interviews and the short film are linked from `about.html`. If any of those change, update the footer in all five `.html` files and the buttons in `about.html`.
 
-The footer is copied into every page. If you change a footer link, change it in all six `.html` files. A find-and-replace across the folder is fastest.
+The footer is copied into every page. If you change a footer link, change it in all five `.html` files. A find-and-replace across the folder is fastest.
 
 ### Pausing paperback sales (when she is travelling)
 
@@ -64,7 +64,6 @@ once after committing.
 
 - Product descriptions, the album title and the ebook formats: `index.html`.
 - Bio: `about.html`, and the short version on `index.html`.
-- Gallery captions: `gallery.html`.
 - Shipping costs and times, refund policy, contact: `info.html`. The shipping costs must match the PayPal link settings.
 
 ### Pictures
@@ -108,16 +107,6 @@ PY
 ```
 
 The `<link rel="icon">` and `apple-touch-icon` tags are already in the `<head>` of every page; they point at these files, so nothing else needs to change.
-
-### Gallery photos
-
-`gallery.html` shows a simple grid of photos. The pictures in it now are placeholders that reuse the covers above. To add a real photo:
-
-1. Put the file in `img/`, for example `img/gallery-01.jpg`. 1600 px wide is plenty; the grid crops to a 4:3 shape.
-2. Copy one `<figure>` block in `gallery.html` and change its `src`, `alt` text and caption.
-3. Delete `class="todo"` from the caption when the text is real.
-
-Delete a whole `<figure>` block to remove a photo. There is nothing else to update.
 
 ## Legal pages (Germany)
 
