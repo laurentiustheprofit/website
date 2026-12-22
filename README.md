@@ -16,7 +16,7 @@ In the browser, placeholder text has a dashed amber outline. When you replace a 
 
 | Placeholder | Where to get it |
 |---|---|
-| `TODO-PAYPAL-LINK` | PayPal Business > **Pay Links and Buttons** > create a link for the paperback. Set the price (€14.99, plus shipping), the shipping costs, and limit shipping to Germany and the US. Copy the link URL (not the embed code). |
+The paperback button uses the PayPal payment link `https://www.paypal.com/ncp/payment/RAJ4GH935Z4JG`. The price (€14.99) and the shipping costs are set **in PayPal**, not in this repo — check them there if the amounts on the page and at checkout ever disagree.
 
 The contact email (`laurentius-the-profit@gmail.com`) is filled in on `info.html`, `impressum.html` and `privacy.html`.
 
