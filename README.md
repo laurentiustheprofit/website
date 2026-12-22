@@ -16,8 +16,7 @@ In the browser, placeholder text has a dashed amber outline. When you replace a 
 
 | Placeholder | Where to get it |
 |---|---|
-| `TODO-PAYPAL-LINK` | PayPal Business > **Pay Links and Buttons** > create a link for the paperback. Set the price ($19.99), the shipping costs, and limit shipping to Germany and the US. Copy the link URL (not the embed code). |
-| `TODO-PAYHIP-LINK` | Payhip > the ebook product > copy the product link (`https://payhip.com/b/...`). |
+| `TODO-PAYPAL-LINK` | PayPal Business > **Pay Links and Buttons** > create a link for the paperback. Set the price (€19.99), the shipping costs, and limit shipping to Germany and the US. Copy the link URL (not the embed code). |
 
 The contact email (`laurentius-the-profit@gmail.com`) is filled in on `info.html`, `impressum.html` and `privacy.html`.
 
