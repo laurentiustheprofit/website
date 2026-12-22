@@ -69,7 +69,6 @@ section { padding: 14vh 6vw; }
 .product .price { font-family: 'Instrument Serif', serif; font-size: 1.6rem; color: var(--fg); margin-bottom: 1rem; }
 /* "plus shipping" footnote: sits tight under the price so it reads as part of it,
    small enough not to compete with the price or the button. */
-.product .price .star { font-size: .5em; vertical-align: super; line-height: 0; }
 .product .fine { color: var(--muted); font-size: .72rem; line-height: 1.4; margin: -.6rem 0 .9rem; }
 .product .fine a { border-bottom: 1px solid currentColor; }
 /* Reserve two lines of note space in every card. The paused message (stock.js) is longer
