@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" class="lit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png?v=2">
+<link rel="apple-touch-icon" href="img/icon-180.png?v=2">
+<link rel="manifest" href="site.webmanifest?v=2">
+<meta name="theme-color" content="#0d0805">
+<title>Info — Laurentius the Profit</title>
+<link rel="stylesheet" href="style.css?v=10">
+</head>
+<body>
+  <div class="dark"></div>
+  <button class="switch" type="button" aria-label="Switch the candle effect on or off"><span class="eyebrow">Candle</span></button>
+
+  <nav>
+    <a href="index.html">Laurentius the Profit</a>
+    <div class="links"><a href="index.html#shop">Shop</a><a href="about.html">About</a><a href="gallery.html">Gallery</a><a href="info.html" aria-current="page">Info</a></div>
+  </nav>
+
+  <main class="page">
+    <h1 class="caps">Info</h1>
+
+    <h2 id="shipping">Shipping</h2>
+    <p>The paperback ships to <strong>Germany</strong> and the <strong>United States</strong> only. The ebook and the album are digital, so you can buy them from anywhere.</p>
+    <!-- TODO: fill in real costs and times. These must match the shipping settings on the PayPal button.
+         DECIDED: keep one flat paperback price and fold shipping into it rather than showing a
+         shipping cost at checkout. Update the price on index.html, this table, and the PayPal
+         button together when the numbers are known. -->
+    <table class="todo">
+      <tr><th>Destination</th><th>Cost</th><th>Delivery time</th></tr>
+      <tr><td>Germany</td><td>$X.XX</td><td>X–X working days</td></tr>
+      <tr><td>United States</td><td>$X.XX</td><td>X–X weeks</td></tr>
+    </table>
+    <p>You get an email from PayPal when you pay, and another one with tracking when the book ships.</p>
+
+    <h2 id="returns">Returns and refunds</h2>
+    <!-- TODO: her policy. German law gives EU buyers a 14-day right of withdrawal for physical goods.
+         Use a generator for the exact text (see the README). -->
+    <p class="todo"><strong>Paperback:</strong> you can return an unread book within 14 days of delivery for a full refund. Write to the email address below first.</p>
+    <p class="todo"><strong>Ebook:</strong> because you get the file immediately, ebook sales are final. Payhip asks you to agree to this at checkout.</p>
+    <p class="todo"><strong>Album:</strong> Bandcamp handles album purchases. See Bandcamp's own terms.</p>
+
+    <h2 id="contact">Contact</h2>
+    <!-- TODO: her contact email -->
+    <p>For orders, press and anything else, write to <a href="mailto:laurentius-the-profit@gmail.com">laurentius-the-profit@gmail.com</a>.</p>
+  </main>
+
+  <!-- ===== FOOTER: the same on every page. If you change it, change it on all pages. ===== -->
+  <footer id="footer">
+    <div><span class="name">Laurentius the Profit</span><p>Books and music from the cave.</p><p>© 2027</p></div>
+    <!-- TODO: social links. Delete any she doesn't use. -->
+    <div><b>Follow</b><a href="https://substack.com/@laurentiustheprofit">Substack</a><a href="https://laurentiustheprofit.bandcamp.com/album/fuck-life-when-on-high-e-book-included">Bandcamp</a><a href="https://www.instagram.com/laurentius_the_profit/">Instagram</a><a href="https://www.tiktok.com/@laurentiustheprofit">TikTok</a><a href="https://www.youtube.com/@Laurentiustheprofit">YouTube</a></div>
+    <div><b>Info</b><a href="info.html#shipping">Shipping</a><a href="info.html#returns">Returns</a><a href="info.html#contact">Contact</a><a href="impressum.html">Impressum</a><a href="privacy.html">Privacy</a></div>
+  </footer>
+
+<script src="candle.js"></script>
+</body>
+</html>

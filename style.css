@@ -1,0 +1,143 @@
+/* Fonts are stored on the site itself, not loaded from Google.
+   German courts have fined sites for loading Google Fonts without consent. */
+@font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/InstrumentSerif.woff2) format('woff2'); }
+@font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/InstrumentSerif-italic.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 500; font-display: swap; src: url(fonts/Inter.woff2) format('woff2'); }
+
+
+:root {
+  --bg: #0d0805; --card: #160e08; --line: #2e2015;
+  --fg: #f3e6d2; --amber: #e8a54b; --muted: #a08a70;
+  --x: 50vw; --y: 45vh; --r: 260px;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; font-weight: 300; line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+.caps { font-family: 'Instrument Serif', Georgia, serif; text-transform: uppercase; line-height: .9; font-weight: 400; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+/* ---------- the candle ----------
+   .dark is the darkness with a soft, warm pool of light at --x/--y.
+   No flame glyph: the light itself is the candle.
+   The page is "lit" (no darkness) until candle.js decides to show the candle. */
+.dark { position: fixed; inset: 0; pointer-events: none; z-index: 8; transition: opacity .8s ease;
+  background: radial-gradient(circle var(--r) at var(--x) var(--y),
+    rgba(255,196,120,.07) 0%, rgba(255,170,90,.03) 18%,
+    rgba(13,8,5,0) 38%, rgba(13,8,5,.55) 62%, rgba(13,8,5,.94) 100%); }
+.lit .dark { opacity: 0 !important; }
+/* on a phone the light pool sits in the middle and the page scrolls past it */
+.touch { --r: 34vmax; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.switch { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 10; display: flex; justify-content: center; align-items: center;
+  background: rgba(13,8,5,.85); border: 1px solid var(--amber); color: var(--amber); border-radius: 99px; padding: .65rem 1.1rem;
+  font: 500 .72rem/1 Inter, sans-serif; letter-spacing: .18em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(6px); }
+.switch:hover { background: var(--amber); color: var(--bg); }
+/* .eyebrow has a bottom margin meant for headings; inside the pill it pushes the text up.
+   text-indent balances the trailing letter-space so the label looks centered. */
+.switch .eyebrow { margin: 0; text-indent: .18em; }
+
+/* ---------- layout ---------- */
+nav { display: flex; justify-content: space-between; align-items: center; padding: 1.6rem 5vw; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; position: relative; z-index: 10; }
+nav .links a { margin-left: 2rem; }
+nav .links a:hover, nav .links a[aria-current] { color: var(--amber); }
+
+.hero { position: relative; min-height: 92vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 6vw;
+  background: linear-gradient(rgba(13,8,5,.25), rgba(13,8,5,.25)), url(img/hero.jpg) center/cover fixed; }
+.home nav { position: absolute; top: 0; left: 0; right: 0; }
+.hero h1 { font-size: clamp(3.4rem, 10vw, 9rem); text-shadow: 0 3px 20px #000; }
+.hero p { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 1.6rem; margin-top: 1rem; text-shadow: 0 2px 10px #000; }
+.hint { position: absolute; bottom: 4vh; left: 0; right: 0; text-align: center; font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); opacity: 0; transition: opacity .8s; }
+html:not(.lit) .hint { opacity: 1; }
+.hint .t { display: none; } .touch .hint .t { display: inline; } .touch .hint .m { display: none; }
+
+section { padding: 14vh 6vw; }
+.eyebrow { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--amber); margin-bottom: 1rem; }
+.section-title { font-size: clamp(2.6rem, 6vw, 4.6rem); margin-bottom: 3rem; }
+
+/* shop */
+/* Cards in a row stretch to the tallest one; each card is a flex column so the
+   description absorbs the slack and price / button / note line up across cards. */
+.products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3vw; align-items: stretch; }
+.product { display: flex; flex-direction: column; height: 100%; }
+.product .img { aspect-ratio: 1; background-size: cover; background-position: center; margin-bottom: 1.2rem; background-color: var(--card); }
+.product h3 { font-size: 2.4rem; }
+.product .meta { color: var(--muted); font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin: .5rem 0; }
+.product .desc { color: var(--muted); font-size: .95rem; margin-bottom: 1.2rem; max-width: 40ch; flex: 1 1 auto; }
+.product .price { font-family: 'Instrument Serif', serif; font-size: 1.6rem; color: var(--fg); margin-bottom: 1rem; }
+/* Reserve two lines of note space in every card. The paused message (stock.js) is longer
+   than "Ships to Germany and the US.", and without this the taller card pushed the other
+   cards' buttons down by one line. */
+.product .note { color: var(--muted); font-size: .78rem; margin-top: .8rem; min-height: 3.2em; }
+/* paperback paused (see stock.js): the button keeps its exact box so the shop row does
+   not move, it just stops looking clickable and stops being a link. */
+.btn.solid.is-paused, .btn.solid.is-paused:hover, .btn.solid.is-paused:focus-visible {
+  background: transparent; border-color: var(--line); color: var(--muted); cursor: default; }
+.products .btn { align-self: flex-start; }
+.btn { display: inline-block; border: 1px solid var(--amber); color: var(--amber); padding: .8rem 1.4rem; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; cursor: pointer; transition: background .2s, color .2s; }
+.btn:hover, .btn:focus-visible { background: var(--amber); color: var(--bg); }
+.btn.solid { background: var(--amber); color: var(--bg); }
+.btn.solid:hover { background: transparent; color: var(--amber); }
+/* A group of buttons. Flexbox instead of inline-block siblings: the old .btn + .btn
+   margin indented the *start* of a wrapped line (8px) and left no vertical gap, so
+   long labels stacked flush and misaligned. gap handles both axes. */
+.btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.btn-row .btn + .btn { margin-left: 0; }
+
+/* quote */
+.quote { text-align: center; }
+.quote h2 { font-size: clamp(2.4rem, 6vw, 4.8rem); max-width: 16ch; margin: 0 auto 1.2rem; }
+.quote p { color: var(--muted); max-width: 52ch; margin: 0 auto; line-height: 1.7; }
+
+/* about teaser and about page */
+.split { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5vw; align-items: center; }
+.split .photo { aspect-ratio: 4/5; background-size: cover; background-position: center; background-color: var(--card); }
+.split h2 { font-size: clamp(2.6rem, 5vw, 4rem); margin-bottom: 1.4rem; }
+.split p { color: var(--muted); margin-bottom: 1.2rem; max-width: 54ch; }
+
+/* substack */
+.letters { text-align: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.letters h2 { font-size: clamp(2.6rem, 6vw, 4rem); margin-bottom: 1rem; }
+.letters p { color: var(--muted); max-width: 46ch; margin: 0 auto 2rem; }
+
+/* text pages: shipping, legal */
+.page { max-width: 760px; margin: 0 auto; padding: 8vh 6vw 14vh; }
+.page h1 { font-size: clamp(3rem, 8vw, 5.5rem); margin-bottom: 2.5rem; }
+.page h2 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 1.9rem; margin: 2.5rem 0 .8rem; }
+.page h3 { color: var(--fg); font-weight: 500; font-size: 1.05rem; margin: 1.6rem 0 .5rem; }
+.page p, .page li { color: var(--muted); margin-bottom: .9rem; }
+.page ul { padding-left: 1.2rem; }
+.page a { color: var(--amber); border-bottom: 1px solid currentColor; }
+.page table { width: 100%; border-collapse: collapse; margin: 1rem 0; color: var(--muted); }
+.page th, .page td { text-align: left; padding: .7rem .5rem; border-bottom: 1px solid var(--line); }
+.page th { color: var(--fg); font-weight: 500; }
+
+/* gallery */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 1rem; }
+.gallery figure { margin: 0; }
+.gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: var(--card); }
+.gallery figcaption { color: var(--muted); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin-top: .6rem; }
+
+/* placeholders: .todo is now purely a marker class with no visual styling.
+   Unfinished copy is tracked by the <!-- TODO: ... --> comments in the HTML.
+   To make placeholders visible again temporarily while editing, uncomment:
+   .todo { outline: 1px dashed rgba(232,165,75,.5); } */
+
+footer { padding: 3rem 6vw 6rem; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+footer b { display: block; color: var(--fg); font-weight: 500; letter-spacing: .15em; text-transform: uppercase; font-size: .72rem; margin-bottom: .6rem; }
+footer a { display: block; margin-top: .35rem; }
+footer a:hover { color: var(--amber); }
+footer .name { font-family: 'Instrument Serif', serif; font-size: 1.6rem; color: var(--fg); }
+
+/* ---------- phones and narrow screens ---------- */
+@media (max-width: 760px) {
+  nav .links a { margin-left: 1.2rem; }
+  .hero { background-attachment: scroll; }
+  .products, .split, footer { grid-template-columns: 1fr; gap: 4rem; }
+  footer { gap: 2rem; }
+  section { padding: 10vh 7vw; }
+  .touch .hint, .hint { bottom: 6.5rem; }
+}
+@media (max-width: 420px) { nav { flex-direction: column; gap: .8rem; } nav .links a:first-child { margin-left: 0; } }

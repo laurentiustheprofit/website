@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" class="lit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png?v=2">
+<link rel="apple-touch-icon" href="img/icon-180.png?v=2">
+<link rel="manifest" href="site.webmanifest?v=2">
+<meta name="theme-color" content="#0d0805">
+<title>Laurentius the Profit</title>
+<!-- TODO: one sentence for Google and link previews -->
+<meta name="description" content="Books and music by Laurentius the Profit, made in ancient caves.">
+<meta property="og:title" content="Laurentius the Profit">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="stylesheet" href="style.css?v=10">
+</head>
+<body class="home">
+  <div class="dark"></div>
+  <button class="switch" type="button" aria-label="Switch the candle effect on or off"><span class="eyebrow">Candle</span></button>
+
+  <nav>
+    <a href="index.html">Laurentius the Profit</a>
+    <div class="links"><a href="#shop">Shop</a><a href="about.html">About</a><a href="gallery.html">Gallery</a><a href="info.html">Info</a></div>
+  </nav>
+
+  <header class="hero">
+    <h1 class="caps">Come into<br>the cave</h1>
+    <p>bring a candle.</p>
+    <div class="hint"><span class="m">move your cursor to see</span><span class="t">hold your finger down to carry the candle</span></div>
+  </header>
+
+  <section id="shop">
+    <div class="eyebrow">Shop</div>
+    <h2 class="caps section-title">Relics</h2>
+    <div class="products">
+
+      <!-- ===== THE BOOK (paperback, sold with a PayPal no-code button) ===== -->
+      <article class="product">
+        <div class="img" style="background-image:url(img/book.jpg)" role="img" aria-label="Cover of the book Fuck Life"></div>
+        <h3 class="caps">Fuck Life</h3>
+        <div class="meta">The novel · Paperback</div>
+        <!-- TODO: short description of the book -->
+        <p class="desc todo">A book for neurodivergents who have an authority problem. A rebellious soul gets pulled into a cult at her most vulnerable, then begins a mythology-steeped journey to break out of the system.</p>
+        <div class="price">$19.99</div>
+        <!-- TODO: paste the PayPal payment link here (PayPal > Pay Links and Buttons) -->
+        <!-- Sales on/off is controlled by stock.js, not by this line. When paused, this same
+             button stays in place (same size, no link) so nothing on the page shifts. -->
+        <a class="btn solid" id="paperback-buy" href="TODO-PAYPAL-LINK" target="_blank" rel="noopener">Buy with PayPal</a>
+        <p class="note" id="paperback-note">Ships to Germany and the US. <a href="info.html#shipping" style="border-bottom:1px solid">Shipping info</a></p>
+      </article>
+
+      <!-- ===== THE EBOOK (sold on Payhip) ===== -->
+      <article class="product">
+        <div class="img" style="background-image:url(img/ebook.jpg)" role="img" aria-label="Cover of the ebook Fuck Life"></div>
+        <h3 class="caps">Fuck Life</h3>
+        <!-- TODO: file format(s) that Payhip delivers, e.g. EPUB + PDF -->
+        <div class="meta">The novel · Ebook <span class="todo">(EPUB + PDF)</span></div>
+        <!-- TODO: short description of the ebook -->
+        <p class="desc todo">The same book, on your phone or e-reader. Download it right after you pay.</p>
+        <div class="price">$3.99</div>
+        <!-- TODO: paste the Payhip product link here (looks like https://payhip.com/b/XXXX) -->
+        <a class="btn solid" href="TODO-PAYHIP-LINK" target="_blank" rel="noopener">Buy the ebook</a>
+        <p class="note">Instant download. Pay with PayPal or card.</p>
+      </article>
+
+      <!-- ===== THE ALBUM (sold on Bandcamp) ===== -->
+      <article class="product">
+        <div class="img" style="background-image:url(img/album.jpg)" role="img" aria-label="Album cover"></div>
+        <!-- TODO: album title -->
+        <h3 class="caps todo">The Album</h3>
+        <div class="meta">Album · Digital</div>
+        <!-- TODO: short description of the album -->
+        <p class="desc todo">Recorded in a cave. One or two lines about where and how the record was made.</p>
+        <div class="price">$6.66</div>
+        <!-- TODO: paste the Bandcamp album link here -->
+        <a class="btn solid" href="https://laurentiustheprofit.bandcamp.com/album/fuck-life-when-on-high-e-book-included" target="_blank" rel="noopener">Buy on Bandcamp</a>
+        <p class="note">Listen first, then buy on Bandcamp.</p>
+        <!-- OPTIONAL: Bandcamp player. On the Bandcamp album page, click "Share / Embed",
+             copy the <iframe> code and paste it here, in place of this comment. -->
+      </article>
+
+    </div>
+  </section>
+
+  <section class="quote">
+    <h2 class="caps">The Dead Sea Scrolls were found hidden in caves.</h2>
+    <p>Buddhist texts were hidden in caves. Jesus resurrected in a cave. There's a lot of cave stuff happening in history. — Laurentius, to The Daily</p>
+  </section>
+
+  <section class="split">
+    <div class="photo" style="background-image:url(img/portrait.jpg)" role="img" aria-label="Portrait of Laurentius the Profit"></div>
+    <div>
+      <div class="eyebrow">About</div>
+      <h2 class="caps">International cavewoman</h2>
+      <!-- TODO: two or three sentences about her -->
+      <p class="todo">Laurentius the Profit is a writer and musician who works in ancient caves. Laurentius’ novel and album both came out of them.</p>
+      <a class="btn" href="about.html">More about Laurentius</a>
+    </div>
+  </section>
+
+  <section class="letters">
+    <div class="eyebrow">Substack</div>
+    <h2 class="caps">Letters from the cave</h2>
+    <!-- TODO: one line about what she writes on Substack -->
+    <p class="todo">Essays, notes and news, written from wherever the next cave is.</p>
+    <!-- TODO: paste the Substack link here -->
+    <a class="btn solid" href="https://substack.com/@laurentiustheprofit" target="_blank" rel="noopener">Read on Substack</a>
+  </section>
+
+  <!-- ===== FOOTER: the same on every page. If you change it, change it on all pages. ===== -->
+  <footer id="footer">
+    <div><span class="name">Laurentius the Profit</span><p>Books and music from the cave.</p><p>© 2027</p></div>
+    <!-- TODO: social links. Delete any she doesn't use. -->
+    <div><b>Follow</b><a href="https://substack.com/@laurentiustheprofit">Substack</a><a href="https://laurentiustheprofit.bandcamp.com/album/fuck-life-when-on-high-e-book-included">Bandcamp</a><a href="https://www.instagram.com/laurentius_the_profit/">Instagram</a><a href="https://www.tiktok.com/@laurentiustheprofit">TikTok</a><a href="https://www.youtube.com/@Laurentiustheprofit">YouTube</a></div>
+    <div><b>Info</b><a href="info.html#shipping">Shipping</a><a href="info.html#returns">Returns</a><a href="info.html#contact">Contact</a><a href="impressum.html">Impressum</a><a href="privacy.html">Privacy</a></div>
+  </footer>
+
+<script src="stock.js"></script>
+<script src="candle.js"></script>
+</body>
+</html>
